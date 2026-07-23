@@ -14,7 +14,7 @@ public class MainApp extends Application {
    
     @Override
     public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("menu-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/quentincillierre/hangman/application/menu-view.fxml"));
 
         Parent root = loader.load();
 

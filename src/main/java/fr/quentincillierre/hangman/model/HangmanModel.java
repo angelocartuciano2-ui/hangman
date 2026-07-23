@@ -14,7 +14,6 @@ public class HangmanModel {
         this.maxWrongs = 10;
         this.currentWrongs = 0;
         this.guessedLetter = new LinkedHashSet<>();
-        this.guessedLetter.add(' ');
     }
 
     
@@ -44,15 +43,20 @@ public class HangmanModel {
     public String getHiddenWord(){
         StringBuilder hiddenWord = new StringBuilder();
 
-        for (int i = 0; i<wordToGuess.length(); i++){
-            Character letter = wordToGuess.charAt(i);
-            if (guessedLetter.contains(letter)){
+        for (int i = 0; i < wordToGuess.length(); i++){
+            char letter = wordToGuess.charAt(i);
+            if (!Character.isLetter(letter)) {
                 hiddenWord.append(letter);
-            }else {
+            } else if (guessedLetter.contains(letter)){
+                hiddenWord.append(letter);
+            } else {
                 hiddenWord.append('_');
             }
+            if (i < wordToGuess.length() - 1) {
+                hiddenWord.append(' ');
+            }
         }
-        return hiddenWord.toString().trim();
+        return hiddenWord.toString();
     }
 
     public boolean isWin(){
